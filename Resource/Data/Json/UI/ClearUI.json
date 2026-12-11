@@ -1,0 +1,133 @@
+{
+  "Back":
+   {
+    "Filename": "Resource\\Texture\\Clear\\StageClearScreen.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  },
+
+  "Telop": 
+  {
+    "Filename": "Resource\\Texture\\Clear\\StageClearText.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+ 
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": -480
+    },
+
+    "Alpha": 255
+  },
+
+  "NextStage": 
+  {
+    "Filename": "Resource\\Texture\\Clear\\NextStageScreen.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+ 
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  },
+
+  "GameClear": 
+  {
+    "Filename": "Resource\\Texture\\Clear\\GameClearScreen.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+ 
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  },
+
+ "GameClearText": 
+  {
+    "Filename": "Resource\\Texture\\Clear\\GameClearText.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+ 
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 0
+  },
+
+ "NewMode": 
+  {
+    "Filename": "Resource\\Texture\\Clear\\NewMode.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+ 
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  }
+}

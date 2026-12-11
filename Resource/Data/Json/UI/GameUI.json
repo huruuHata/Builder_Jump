@@ -1,0 +1,155 @@
+{
+  "Hit": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\HitExplain.png",
+
+    "Image": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Draw": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 900,
+      "y": 120
+    },
+
+    "Alpha": 255
+  },
+
+  "Fall": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\FallExplain.png",
+
+    "Image": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Draw": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 90,
+      "y": 860
+    },
+
+    "Alpha": 255
+  },
+  
+  "Key": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\KeyExplain.png",
+
+    "Image": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Draw": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 940,
+      "y": 450
+    },
+
+    "Alpha": 255
+  },
+
+  "Jump": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\JumpExplain.png",
+
+    "Image": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Draw": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 80,
+      "y": 90
+    },
+
+    "Alpha": 255
+  },
+  
+  "GameClear": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\GameClearExplain.png",
+
+    "Image": {
+      "Width": 128,
+      "Height": 64
+    },
+
+    "Draw": {
+      "Width": 256,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 80,
+      "y": 90
+    },
+
+    "Alpha": 255
+  },
+
+  "Build": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\BuildExplain.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  },
+
+ "BuildKey": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\BuildKeyExplain.png",
+
+    "Image": {
+      "Width": 128,
+      "Height": 64
+    },
+
+    "Draw": {
+      "Width": 128,
+      "Height": 64
+    },
+
+    "Position": {
+      "x": 10,
+      "y": 900
+    },
+
+    "Alpha": 255
+  }
+}

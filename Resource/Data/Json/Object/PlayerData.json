@@ -1,0 +1,27 @@
+{
+  "Position": {
+    "x": 0,
+    "y": 832
+  },
+
+  "Image": {
+    "Width": 64,
+    "Height": 64
+  },
+
+   "Draw" :{
+    "Width": 64,
+    "Height": 64
+  },
+
+  "Texture": "Resource\\Texture\\Game\\Player\\ShiromotiChip.png",
+ 
+  "TextureNum": 0,
+  "ChipCol": 4,
+
+  "MoveSpeed": 512,
+  "JumpSpeed": 512,
+  "JumpPower": 200,
+ 
+  "FallDeathY": 888
+}

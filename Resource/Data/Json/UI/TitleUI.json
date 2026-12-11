@@ -1,0 +1,90 @@
+{
+  "Character": 
+  {
+    "Filename": "Resource\\Texture\\Title\\TitleCharacter.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Draw": {
+      "Width": 960,
+      "Height": 680
+    },
+
+    "Position": {
+      "x": 300,
+      "y": 280
+    },
+
+    "Alpha": 255
+  },
+
+  "Enter": 
+  {
+    "Filename": "Resource\\Texture\\Title\\TitleEnter.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+  
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  },
+
+  "Telop": 
+  {
+    "Filename": "Resource\\Texture\\Title\\TitleTelop.png",
+
+    "Image": {
+      "Width": 1280,
+      "Height": 960
+    },
+  
+    "Draw": {
+      "Width": 1280,
+      "Height": 960
+    },
+
+    "Position": {
+      "x": 0,
+      "y": -480
+    },
+
+    "Alpha": 255
+  },
+  
+  "GameClear": 
+  {
+    "Filename": "Resource\\Texture\\Title\\ThankYou.png",
+
+    "Image": {
+      "Width": 560,
+      "Height": 64
+    },
+  
+    "Draw": {
+      "Width": 560,
+      "Height": 64
+    },
+
+    "Position": {
+      "x": 0,
+      "y": 0
+    },
+
+    "Alpha": 255
+  }
+
+}

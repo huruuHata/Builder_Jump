@@ -1,0 +1,28 @@
+{
+  "Block": 
+  {
+    "Row": 86,
+    "Col": 20
+  },
+  
+  "Image":
+  {
+    "Width": 64,
+    "Height": 64
+  },
+
+  "Draw": 
+  {
+    "Width": 64,
+    "Height": 64
+  },
+
+  "Texture": "Resource\\Texture\\Game\\Stage\\StageChip.png",
+ 
+  "Stages": 
+  [
+    "Resource\\Data\\Text\\Stage.txt"
+  ],
+
+  "ChipCol": 5
+}
