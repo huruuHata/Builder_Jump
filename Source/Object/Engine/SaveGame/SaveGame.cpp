@@ -5,7 +5,7 @@
 
 using namespace KeyString;
 
-void SaveGame::SaveFile(const SaveData& data)
+void SaveGame::ClearSaveFile(const SaveData& data)
 {
 	json save = FileCheck::FileOpenCheck(FILE_SAVE); 
 
@@ -20,7 +20,22 @@ void SaveGame::SaveFile(const SaveData& data)
 	}
 }
 
-SaveGame::SaveData SaveGame::LoadFile()
+void SaveGame::PosSaveFile(const Vector2Int player_pos)
+{
+	json save = FileCheck::FileOpenCheck(FILE_SAVE);
+
+	save["StartPos"]["x"] = player_pos.x;
+	save["StartPos"]["y"] = player_pos.y;
+
+	std::ofstream file(FILE_SAVE);
+
+	if (file.is_open())
+	{
+		file << save.dump(4);  //インデント幅４で整形出力
+	}
+}
+
+SaveGame::SaveData SaveGame::ClearLoadFile()
 {
 	SaveData data = {};
 
@@ -54,4 +69,37 @@ SaveGame::SaveData SaveGame::LoadFile()
 
 	return data;
 
+}
+
+Vector2Int SaveGame::PosLoadFile()
+{
+	SaveData data = {};
+
+	std::ifstream file(FILE_SAVE);
+
+	if (file.is_open())
+	{
+		try
+		{
+			json save;
+			file >> save;
+
+			if (save.contains("StartPos"))
+			{
+				data.player_pos = { save["StartPos"]["x"], save["StartPos"]["y"] };
+			}
+			
+		}
+		catch (const json::exception& e)
+		{
+			std::cerr << "JSONの読み込みに失敗しました: " << e.what() << std::endl;
+		}
+	}
+	else
+	{
+		std::cerr << "セーブファイルが開けませんでした" << std::endl;
+	}
+
+
+	return data.player_pos;
 }

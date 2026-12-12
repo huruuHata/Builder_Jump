@@ -5,6 +5,7 @@
 
 #include "..\\..\\..\\GameBase.h"
 #include "..\\..\\Engine\\FileCheck\\FileCheck.h"
+#include "..\\..\\Engine\\Vector2Int\\Vector2Int.h"
 
 #include<iostream>
 
@@ -26,13 +27,15 @@ public:
 		bool isAll_clear;
 
 		Field field;
+		Vector2Int player_pos;
 	};
  
-	static void SaveFile(const SaveData& data);
-	static SaveData LoadFile();
+	static void ClearSaveFile(const SaveData& data);
+	static void PosSaveFile(const Vector2Int player_pos);
+	static SaveData ClearLoadFile();
+	static Vector2Int PosLoadFile();
 
 private:
-
 
 	SaveGame() {}
 

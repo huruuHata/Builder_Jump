@@ -17,7 +17,6 @@ public:
 	void Update(Engine* pEngine);
 	void Draw(Engine* pEngine, const DrawSet& draw);
 
-	Vector2Int GetStartPlayerPosition() const;
 	Field GetMapArray() const;
 
 	int GetBlockWidth() const;
@@ -27,8 +26,7 @@ public:
 	static int ToMapY(const int pixel_y, const int block_height);
 
 	void BuildSave();
-	void ResetBuild();
-
+	
 	int GetCamX();
 	int GetCamY();
 
@@ -41,6 +39,7 @@ public:
 		JAGGED_UP = 4,
 		JAGGED_DOWN = 5,
 		START = 6,
+		PLAYER_BLOCK = 7
 	};
 
 private:
@@ -52,10 +51,9 @@ private:
 	int m_block_row;
 	int m_block_col;
 
-	Vector2Int m_start_pos;
 
 	// マップ配列の最大サイズ（実際の使用サイズはm_block_row/colで管理）
-	static constexpr int MAP_ROW = 86;
+	static constexpr int MAP_ROW = 99;
 	static constexpr int MAP_COL = 20;
 
 	int m_map_array[MAP_ROW][MAP_COL];
@@ -81,6 +79,10 @@ private:
 
 	int m_cam_x;
 	int m_cam_y;
+
+	int m_start_x;
+	int m_start_y;
+	int m_remain_y;
 
 	bool m_is_put;
 

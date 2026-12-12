@@ -40,7 +40,7 @@
 //Ｃ言語でのdefine、構造体などはこちらで宣言します。
 //-----------------------------------------------------------------------------
 
-constexpr int ROW = 86;
+constexpr int ROW = 99;
 constexpr int COL = 20;
 
 struct Field
@@ -87,16 +87,11 @@ namespace KeyString
 	constexpr char* TEXTURE_PLAYER = "Resource\\Texture\\Game\\Player\\ShiromotiChip.png";
 	constexpr char* TEXTURE_BLACK_PLAYER = "Resource\\Texture\\Game\\Player\\KuromotiChip.png";
 	constexpr char* TEXTURE_STAGE = "Resource\\Texture\\Game\\Stage\\StageChip.png";
-	constexpr char* TEXTURE_BLACK_STAGE = "Resource\\Texture\\Game\\Stage\\StageBlackChip.png";
-	constexpr char* TEXTURE_HIT_EXPLAIN = "Resource\\Texture\\Game\\UI\\HitExplain.png";
-	constexpr char* TEXTURE_FALL_EXPLAIN = "Resource\\Texture\\Game\\UI\\FallExplain.png";
+	constexpr char* TEXTURE_BLACK_STAGE = "Resource\\Texture\\Game\\Stage\\StageBlackChip.png";	
 	constexpr char* TEXTURE_KEY_EXPLAIN = "Resource\\Texture\\Game\\UI\\KeyExplain.png";
-	constexpr char* TEXTURE_JUMP_EXPLAIN = "Resource\\Texture\\Game\\UI\\JumpExplain.png";
-	constexpr char* TEXTURE_GAMECLEAR_EXPLAIN = "Resource\\Texture\\Game\\UI\\GameClearExplain.png";
-
-	//ビルドモード
 	constexpr char* TEXTURE_BUILD_EXPLAIN = "Resource\\Texture\\Game\\UI\\BuildExplain.png";
-	constexpr char* TEXTURE_BUILD_KEY_EXPLAIN = "Resource\\Texture\\Game\\UI\\BuildKeyExplain.png";
+	constexpr char* TEXTURE_CLEAR_EXPLAIN = "Resource\\Texture\\Game\\UI\\ClearExplain.png";
+	constexpr char* TEXTURE_GAME_CLEAR_EXPLAIN = "Resource\\Texture\\Game\\UI\\GameClearExplain.png";
 	
 	//クリアシーン
 	constexpr char* TEXTURE_STAGECLEAR = "Resource\\Texture\\Clear\\StageClearScreen.png";

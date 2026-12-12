@@ -17,7 +17,7 @@ void BaseUI::InitializeImage(UIData& ui_data, json& data, const std::string& key
 	ui_data.draw_pos = Vector2Int(data[key]["Position"]["x"], data[key]["Position"]["y"]);
 }
 
-void BaseUI::DrawUI(Engine* pEngine, const UIData& ui)
+void BaseUI::DrawUI(Engine* pEngine, const UIData& ui, const int cam_y)
 {
 	RECT sour, dest;
 
@@ -26,7 +26,7 @@ void BaseUI::DrawUI(Engine* pEngine, const UIData& ui)
 	SetRect(&sour, 0, 0, ui.image_width, ui.image_height);
 
 	x = (int)ui.draw_pos.x;
-	y = (int)ui.draw_pos.y;
+	y = (int)ui.draw_pos.y - cam_y;
 	SetRect(&dest, x, y, x + ui.draw_width, y + ui.draw_height);
 
 	pEngine->Blt(&dest, ui.filename, &sour, ui.alpha);

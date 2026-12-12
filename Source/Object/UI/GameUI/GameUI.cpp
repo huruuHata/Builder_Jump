@@ -11,21 +11,17 @@ void GameUI::Initialize()
 
 	json data = FileCheck::FileOpenCheck(FILE_GAME_UI);
 
-	BaseUI::InitializeImage(m_hit_explain, data, "Hit");
-	BaseUI::InitializeImage(m_fall_explain, data, "Fall");
 	BaseUI::InitializeImage(m_key_explain, data, "Key");
-	BaseUI::InitializeImage(m_jump_explain, data, "Jump");
-	BaseUI::InitializeImage(m_gameclear_explain, data, "GameClear");
 	BaseUI::InitializeImage(m_build_explain, data, "Build");
-	BaseUI::InitializeImage(m_build_key_explain, data, "BuildKey");
-
-	m_isDisplay = true;
+	BaseUI::InitializeImage(m_clear_explain, data, "Clear");
+	BaseUI::InitializeImage(m_game_clear_explain, data, "GameClear");
 }
 
-void GameUI::Draw(Engine* pEngine, int map_no)
+void GameUI::Draw(Engine* pEngine, const int cam_y)
 {
-	DrawUI(pEngine, m_fall_explain);
-	DrawUI(pEngine, m_key_explain);
-	DrawUI(pEngine, m_jump_explain);
+	DrawUI(pEngine, m_build_explain, cam_y);
+	DrawUI(pEngine, m_key_explain, cam_y);
+	DrawUI(pEngine, m_clear_explain, cam_y);
+	DrawUI(pEngine, m_game_clear_explain, cam_y);
 }
 

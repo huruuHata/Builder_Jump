@@ -27,7 +27,7 @@ protected:
 	//UIData, json, キー
 	void InitializeImage(UIData& ui_data, json& data, const std::string& key);
 
-	void DrawUI(Engine* pEngine, const UIData& ui);
+	void DrawUI(Engine* pEngine, const UIData& ui, const int cam_y = 0);
 
 	void TelopDrop(UIData& telop, const int drop_speed);
 };

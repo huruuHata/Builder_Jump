@@ -102,7 +102,7 @@ void SceneTitle::PostEffectForBeginners()
 
 void SceneTitle::LoadSaveFile()
 {
-	const SaveGame::SaveData data = m_save.LoadFile();
+	const SaveGame::SaveData data = m_save.ClearLoadFile();
 
 	m_gameData.isGame_clear = data.isGame_clear;
 }

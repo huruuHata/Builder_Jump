@@ -14,6 +14,7 @@
 #include "..\\..\\Object\\Player\\Player.h"
 #include "..\\..\\Object\\Stage\\Stage.h"
 #include "..\\..\\Object\\UI\\GameUI\\GameUI.h"
+#include "..\\..\\Object\\Engine\\SaveGame\\SaveGame.h"
 
 using namespace std;
 
@@ -75,6 +76,7 @@ private:
 
 	ResourceSetting& m_setting = ResourceSetting::getInstance();
 	DeltaTime& m_delta = DeltaTime::getInstance();
+	SaveGame& m_save = SaveGame::getInstance();
 
 	Player m_player;
 	GameUI m_game_ui;

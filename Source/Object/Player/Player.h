@@ -22,6 +22,7 @@ public:
 
 	bool IsGoal() const;
 	bool IsGameover() const;
+	bool IsGrounded() const;
 
 	Vector2Int GetPosition() const;
 	DrawSet GetDraw() const;

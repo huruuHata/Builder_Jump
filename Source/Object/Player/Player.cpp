@@ -26,7 +26,7 @@ Player::Player()
 
 void Player::Initialize(const Vector2Int start_pos)
 {
-	m_draw.position = Vector2Int(start_pos.x * m_draw.draw_width, start_pos.y * m_draw.draw_height);
+	m_draw.position = Vector2Int(start_pos.x, start_pos.y);
 
 	m_jump_physics.Initialize(m_data);
 
@@ -66,6 +66,11 @@ bool Player::IsGoal() const
 bool Player::IsGameover() const
 {
 	return m_movement.IsGameover() || m_jump_physics.IsGameover();
+}
+
+bool Player::IsGrounded() const
+{
+	return m_jump_physics.IsGrounded();
 }
 
 Vector2Int Player::GetPosition() const

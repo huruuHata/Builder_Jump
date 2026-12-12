@@ -102,7 +102,7 @@ void SceneClear::ClearDataSave()
 	m_gameData.isGame_clear = true;
 	data.isGame_clear = true;
 
-	m_save.SaveFile(data);
+	m_save.ClearSaveFile(data);
 }
 
 #ifndef IMGUI_DISABLE

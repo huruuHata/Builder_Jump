@@ -8,8 +8,10 @@ using namespace InputKey;
 
 namespace
 {
-	constexpr int WINDOW_ROW = 15;
-	constexpr int WINDOW_COL = 15;
+	constexpr int WINDOW_ROW = 20;
+	constexpr int WINDOW_COL = 20;
+	constexpr int ADJUST_X = 0;
+	constexpr int ADJUST_Y = 0;
 };
 
 void Stage::Initialize(const int map_no)
@@ -18,6 +20,8 @@ void Stage::Initialize(const int map_no)
 
 	m_block_row = data["Block"]["Row"];
 	m_block_col = data["Block"]["Col"];
+
+	m_is_put = false;
 
 	FileSetting(data, map_no);
 
@@ -32,11 +36,13 @@ void Stage::Initialize(const int map_no)
 	m_draw.position = Vector2Int(0, 0);
 	m_draw.texture_num = 0;
 
-	m_build_block_num = 2;
-
-	m_is_put = false;
+	m_build_block_num = PLAYER_BLOCK;
 
 	m_cam_x = m_cam_y = 0;
+
+	m_start_x = 0;
+	m_start_y = 0;
+	m_remain_y = 0;
 }
 
 void Stage::Update(Engine* pEngine)
@@ -49,56 +55,68 @@ void Stage::Draw(Engine* pEngine, const DrawSet& draw)
 {
 	RECT sour, dest;
 
-	// カメラ（画面左上）のワールドピクセル座標を求める例
-	// プレイヤー中心にする場合：
-	int cam_x = draw.position.x - (WINDOW_COL * m_draw.draw_width) / 2;
-	int cam_y = draw.position.y - (WINDOW_ROW * m_draw.draw_height) / 2;
+	int x, y;
 
-	// マップ外を映さないようクランプ（マップが画面より小さい場合は0）
-	int max_cam_x = MaxInt(0, MAP_COL * m_draw.draw_width - WINDOW_ROW * m_draw.draw_width);
-	int max_cam_y = MaxInt(0, MAP_ROW * m_draw.draw_height - WINDOW_COL * m_draw.draw_height);
-	cam_x = ClampInt(cam_x, 0, max_cam_x);
-	cam_y = ClampInt(cam_y, 0, max_cam_y);
+	// X方向は固定（スクロールずれなし・開始列も固定）
+	// 必要に応じて基準となる固定列（例: 0 や MAP_COL / 2 など）に調整してください
+	int remain_x = 0;
+	int start_x = 0;
 
-	// タイル単位の開始インデックスと、ピクセル単位のスクロールずれ
-	int start_col = cam_x / m_draw.draw_width;
-	int start_row = cam_y / m_draw.draw_height;
-	int remain_x = cam_x % m_draw.draw_width;
-	int remain_y = cam_y % m_draw.draw_height;
+	// Y方向のみスクロールずれと描画開始位置を計算
+	int remain_y = draw.position.y % m_draw.draw_height;
+	if (remain_y < 0) remain_y += m_draw.draw_height;
 
-	m_cam_x = cam_x;
-	m_cam_y = cam_y;
+	int start_y = draw.position.y / m_draw.draw_height - WINDOW_ROW / 2;
 
-	for (int i = 0; i <= WINDOW_ROW; i++) {
-		int work_y = start_row + i;
-		if (work_y < 0 || work_y >= MAP_ROW) continue;
+	for (int i = 0; i < WINDOW_ROW + 1; i++) 
+	{
+		for (int j = 0; j < WINDOW_COL + 1; j++)
+		{
+			// マップデータへのインデックスを計算
+			int work_x = start_x + j;
+			int work_y = start_y + i;
 
-		for (int j = 0; j <= WINDOW_COL; j++) {
-			int work_x = start_col + j;
-			if (work_x < 0 || work_x >= MAP_COL) continue;
+			// 巡回しないため、マップ範囲外は描画しない（配列外アクセス防止）
+			if (work_x < 0 || work_x >= MAP_COL || work_y < 0 || work_y >= MAP_ROW) continue;
+			
+			// 転送元座標の計算
+			x = (m_map_array[work_y][work_x] % m_draw.chip_col) * m_draw.draw_width;
+			y = (m_map_array[work_y][work_x] / m_draw.chip_col) * m_draw.draw_height;
 
-			int chip_id = m_map_array[work_y][work_x];
-			if (chip_id == 0) continue; // 0を空白にする場合
+			SetRect(&sour, x, y, x + m_draw.draw_width, y + m_draw.draw_height);
 
-										// 転送元座標の計算
-			int src_x = (chip_id % m_draw.chip_col) * m_draw.draw_width;
-			int src_y = (chip_id / m_draw.chip_col) * m_draw.draw_height;
-			SetRect(&sour, src_x, src_y, src_x + m_draw.draw_width, src_y + m_draw.draw_height);
+			// 転送先座標の計算（Xは固定、Yのみずれを考慮）
+			x = j * m_draw.draw_width - remain_x + ADJUST_X;
+			y = i * m_draw.draw_height - remain_y + ADJUST_Y;
 
-			// 転送先座標の計算
-			int dst_x = j * m_draw.draw_width - remain_x + m_start_pos.x;
-			int dst_y = i * m_draw.draw_height - remain_y + m_start_pos.y;
-			SetRect(&dest, dst_x, dst_y, dst_x + m_draw.draw_width, dst_y + m_draw.draw_height);
+			SetRect(&dest, x, y, x + m_draw.draw_width, y + m_draw.draw_height);
+
+			// 画面端の調整（Y方向のみずれ分を補正）
+			if (i == 0) 
+			{
+				sour.top += remain_y;
+				dest.top += remain_y;
+			}
+
+			if (i == WINDOW_ROW) 
+			{
+				sour.bottom -= (m_draw.draw_height - remain_y);
+				dest.bottom -= (m_draw.draw_height - remain_y);
+			}
 
 			pEngine->Blt(&dest, TEXTURE_STAGE, &sour);
 		}
 	}
-}
 
-//マップデータからプレイヤーの初期位置を取得
-Vector2Int Stage::GetStartPlayerPosition() const
-{
-	return m_start_pos;
+	// X方向（start_x 列目を ADJUST_X に置く基準）
+	m_cam_x = start_x * m_draw.draw_width - ADJUST_X;
+
+	// Y方向（start_y 行目と remain_y のずれを ADJUST_Y に置く基準）
+	m_cam_y = start_y * m_draw.draw_height + remain_y - ADJUST_Y;
+
+	m_start_x = start_x;
+	m_start_y = start_y;
+	m_remain_y = remain_y;
 }
 
 Field Stage::GetMapArray() const
@@ -158,15 +176,17 @@ void Stage::FileSetting(json& data, const int map_no)
 		throw DxSystemException(DxSystemException::OM_FILE_OPEN_ERROR);
 	}
 
-	//ファイルからPlayerの初期位置を取得
-	ifs_map >> m_start_pos.x;
-	ifs_map >> m_start_pos.y;
-
 	for (int i = 0; i < m_block_row; i++)
 	{
 		for (int j = 0; j < m_block_col; j++)
 		{
 			ifs_map >> m_map_array[i][j];
+
+			if (m_map_array[i][j] == PLAYER_BLOCK)
+			{
+				m_is_put = true;
+				m_save_block_pos = { j, i };
+			}
 		}
 	}
 
@@ -181,7 +201,7 @@ Stage::BuildInput Stage::ReadBuildInput(Engine* pEngine) const
 
 	if (pEngine->GetKeyStateSync(DIK_1))
 	{
-		input.selected_block = 2;
+		input.selected_block = PLAYER_BLOCK;
 	}
 
 	input.is_clicking = pEngine->GetMouseButtonSync(DIK_LBUTTON);
@@ -204,14 +224,24 @@ void Stage::ApplyBuildInput(const BuildInput& input)
 
 	if (!input.is_clicking) return;
 
-	int mx = input.mouse_x / m_draw.draw_width;
-	int my = input.mouse_y / m_draw.draw_height;
+	// スクリーン上のマウス座標をワールド座標へ変換（Stage::Draw と同じ基準）
+	int world_x = (input.mouse_x - ADJUST_X) + m_start_x * m_draw.draw_width;
+	int world_y = (input.mouse_y - ADJUST_Y) + m_remain_y + m_start_y * m_draw.draw_height;
+
+	// ワールド座標からマップインデックスへ変換（負値時の丸めズレ対策）
+	int mx = (world_x >= 0)
+		? (world_x / m_draw.draw_width)
+		: ((world_x - m_draw.draw_width + 1) / m_draw.draw_width);
+
+	int my = (world_y >= 0)
+		? (world_y / m_draw.draw_height)
+		: ((world_y - m_draw.draw_height + 1) / m_draw.draw_height);
 
 	if (mx < 0 || mx >= m_block_col) return;
 	if (my < 0 || my >= m_block_row) return;
 
-	//何もないとこにのみ設置可能
-	if(m_map_array[my][mx] == 0) 
+	// 何もないところにのみ設置可能
+	if (m_map_array[my][mx] == 0)
 	{
 		if (!m_is_put)
 		{
@@ -227,7 +257,6 @@ void Stage::ApplyBuildInput(const BuildInput& input)
 
 		m_map_array[my][mx] = m_build_block_num;
 		m_save_block_pos = { mx, my };
-
 	}
 }
 
@@ -243,4 +272,31 @@ void Stage::BuildStartCheck()
 			}
 		}
 	}
+}
+
+void Stage::BuildSave()
+{
+	fstream ofs_map;
+
+	ofs_map.open(m_filename, std::ios::out);
+	if (!ofs_map) {
+		throw DxSystemException(DxSystemException::OM_FILE_OPEN_ERROR);
+	}
+
+	// マップ配列を書き込む
+	for (int i = 0; i < m_block_row; i++)
+	{
+		for (int j = 0; j < m_block_col; j++)
+		{
+			if (m_map_array[i][j] == START)
+			{
+				m_map_array[i][j] = 0;
+			}
+
+			ofs_map << m_map_array[i][j] << '	';
+		}
+		ofs_map << '\n'; // 行の終わりに改行を入れるとテキストとして見やすい
+	}
+
+	ofs_map.close();
 }

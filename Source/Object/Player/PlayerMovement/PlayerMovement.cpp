@@ -4,7 +4,7 @@
 
 using namespace KeyString;
 
-PlayerMovement::PlayerMovement() : m_look_dir(UP)
+PlayerMovement::PlayerMovement() : m_look_dir(DOWN)
                                  , m_is_goal(false)
 	                             , m_is_gameover(false)
 {
