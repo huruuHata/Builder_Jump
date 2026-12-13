@@ -103,6 +103,8 @@ void SceneClear::ClearDataSave()
 	data.isGame_clear = true;
 
 	m_save.ClearSaveFile(data);
+	m_save.PosSaveFile(Vector2Int{START_POS_X, START_POS_Y});
+	m_save.FirstSaveFile(true);
 }
 
 #ifndef IMGUI_DISABLE

@@ -40,7 +40,7 @@ void SceneGame::Start()
 
 	SetBackColor(Color::WHITE);
 	
-	m_stage.Initialize(m_gameData.map_no);
+	m_stage.Initialize(m_gameData.map_no, m_save.FirstLoadFile());
 	m_player.Initialize(m_save.PosLoadFile());
 
 	m_field = m_stage.GetMapArray();
@@ -66,6 +66,8 @@ void SceneGame::Update()
 	{
 		if(m_player.IsGrounded()) m_stage.Update(m_pEngine);
 		m_field = m_stage.GetMapArray();
+
+		if (!m_stage.IsGameStart()) return;
 
 		m_player.Update(m_pEngine, m_field, m_stage.GetBlockWidth(), m_stage.GetBlockHeight(), m_delta.GetDeltaTime());
 
@@ -100,7 +102,7 @@ void SceneGame::Draw()
 {
 	m_pEngine->SpriteBegin();
 
-	m_stage.Draw(m_pEngine, m_player.GetDraw());
+	m_stage.Draw(m_pEngine, m_player.GetDraw(), m_save.FirstLoadFile());
 	m_game_ui.Draw(m_pEngine, m_stage.GetCamY());
 	m_player.Draw(m_pEngine, m_stage.GetCamX(), m_stage.GetCamY());
 
@@ -116,6 +118,7 @@ void SceneGame::Exit()
 
 	m_save.PosSaveFile(m_player.GetPosition());
 	m_stage.BuildSave();
+	m_save.FirstSaveFile(false);
 }
 
 //=============================================================================

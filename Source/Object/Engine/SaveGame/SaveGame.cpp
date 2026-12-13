@@ -35,6 +35,20 @@ void SaveGame::PosSaveFile(const Vector2Int player_pos)
 	}
 }
 
+void SaveGame::FirstSaveFile(const bool is_first_game)
+{
+	json save = FileCheck::FileOpenCheck(FILE_SAVE);
+
+	save["IsFirstGame"] = is_first_game;
+
+	std::ofstream file(FILE_SAVE);
+
+	if (file.is_open())
+	{ 
+		file << save.dump(4);  //インデント幅４で整形出力
+	}
+}
+
 SaveGame::SaveData SaveGame::ClearLoadFile()
 {
 	SaveData data = {};
@@ -102,4 +116,37 @@ Vector2Int SaveGame::PosLoadFile()
 
 
 	return data.player_pos;
+}
+
+bool SaveGame::FirstLoadFile()
+{
+	bool is_first_game = false;
+
+	std::ifstream file(FILE_SAVE);
+
+	if (file.is_open())
+	{
+		try
+		{
+			json save;
+			file >> save;
+
+			if (save.contains("IsFirstGame"))
+			{
+				is_first_game = save["IsFirstGame"];
+			}
+
+		}
+		catch (const json::exception& e)
+		{
+			std::cerr << "JSONの読み込みに失敗しました: " << e.what() << std::endl;
+		}
+	}
+	else
+	{
+		std::cerr << "セーブファイルが開けませんでした" << std::endl;
+	}
+
+
+	return is_first_game;
 }

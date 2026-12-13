@@ -12,9 +12,11 @@ namespace
 	constexpr int WINDOW_COL = 20;
 	constexpr int ADJUST_X = 0;
 	constexpr int ADJUST_Y = 0;
+	constexpr int START_CAM_Y = 1300;
+	constexpr int SCROLL_SPEED = 50;
 };
 
-void Stage::Initialize(const int map_no)
+void Stage::Initialize(const int map_no, const bool is_first_game)
 {
 	json data = FileCheck::FileOpenCheck(FILE_STAGE);
 
@@ -22,8 +24,10 @@ void Stage::Initialize(const int map_no)
 	m_block_col = data["Block"]["Col"];
 
 	m_is_put = false;
+	m_is_game_start = false;
+	m_is_scroll_start = false;
 
-	FileSetting(data, map_no);
+	FileSetting(data, map_no, is_first_game);
 
 	m_draw.image_width = data["Image"]["Width"];
 	m_draw.image_height = data["Image"]["Height"];
@@ -43,6 +47,10 @@ void Stage::Initialize(const int map_no)
 	m_start_x = 0;
 	m_start_y = 0;
 	m_remain_y = 0;
+
+	m_scroll_y = START_CAM_Y;
+
+	m_start_timer.SetInterval(1000);
 }
 
 void Stage::Update(Engine* pEngine)
@@ -51,7 +59,7 @@ void Stage::Update(Engine* pEngine)
 	ApplyBuildInput(input);
 }
 
-void Stage::Draw(Engine* pEngine, const DrawSet& draw)
+void Stage::Draw(Engine* pEngine, const DrawSet& draw, const bool is_first_game)
 {
 	RECT sour, dest;
 
@@ -66,7 +74,35 @@ void Stage::Draw(Engine* pEngine, const DrawSet& draw)
 	int remain_y = draw.position.y % m_draw.draw_height;
 	if (remain_y < 0) remain_y += m_draw.draw_height;
 
-	int start_y = draw.position.y / m_draw.draw_height - WINDOW_ROW / 2;
+	int start_y;
+
+	if (!m_is_game_start)
+	{
+		if (is_first_game)
+		{
+			start_y = m_scroll_y / m_draw.draw_height - WINDOW_ROW / 2;
+
+			if (m_start_timer.GetTiming())
+			{
+				m_is_scroll_start = true;
+			}
+
+			if (m_is_scroll_start)
+			{
+				if (draw.position.y > m_scroll_y) m_scroll_y += SCROLL_SPEED;
+				else                              m_is_game_start = true;
+			}
+		}
+		else
+		{
+			m_is_game_start = true;
+			start_y = draw.position.y / m_draw.draw_height - WINDOW_ROW / 2;
+		}
+	}
+	else
+	{
+		start_y = draw.position.y / m_draw.draw_height - WINDOW_ROW / 2;
+	}
 
 	for (int i = 0; i < WINDOW_ROW + 1; i++) 
 	{
@@ -154,17 +190,17 @@ int Stage::ToMapY(const int pixel_y, const int block_height)
 	return pixel_y / block_height;
 }
 
-int Stage::GetCamX()
+int Stage::GetCamX() const
 {
 	return m_cam_x;
 }
 
-int Stage::GetCamY()
+int Stage::GetCamY() const
 {
 	return m_cam_y;
 }
 
-void Stage::FileSetting(json& data, const int map_no)
+void Stage::FileSetting(json& data, const int map_no, const bool is_first_game)
 {
 	fstream ifs_map;
 
@@ -184,8 +220,15 @@ void Stage::FileSetting(json& data, const int map_no)
 
 			if (m_map_array[i][j] == PLAYER_BLOCK)
 			{
-				m_is_put = true;
-				m_save_block_pos = { j, i };
+				if (is_first_game)
+				{
+					m_map_array[i][j] = 0;
+				}
+				else
+				{
+					m_is_put = true;
+					m_save_block_pos = { j, i };
+				}
 			}
 		}
 	}
@@ -299,4 +342,9 @@ void Stage::BuildSave()
 	}
 
 	ofs_map.close();
+}
+
+bool Stage::IsGameStart() const
+{
+	return m_is_game_start;
 }

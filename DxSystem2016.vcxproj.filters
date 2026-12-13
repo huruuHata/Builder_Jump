@@ -28,9 +28,6 @@
     <Filter Include="Scene\SceneClear">
       <UniqueIdentifier>{3b239b5e-f10a-4a41-82d3-c7df4b5ef7c6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scene\SceneGame">
-      <UniqueIdentifier>{d82b291d-decf-4c0d-8092-4142fa2d46d7}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Scene\SceneGameover">
       <UniqueIdentifier>{b9868573-555e-4a9f-804b-7a940ddf0402}</UniqueIdentifier>
     </Filter>
@@ -168,6 +165,9 @@
     </Filter>
     <Filter Include="Object\Stage">
       <UniqueIdentifier>{7dcd1f2e-1464-4f52-9dea-916c7c4a96a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\SceneGame">
+      <UniqueIdentifier>{d82b291d-decf-4c0d-8092-4142fa2d46d7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

@@ -13,9 +13,9 @@ class Stage : public BaseObject
 {
 public:
 
-	void Initialize(const int map_no);
+	void Initialize(const int map_no, const bool is_first_game);
 	void Update(Engine* pEngine);
-	void Draw(Engine* pEngine, const DrawSet& draw);
+	void Draw(Engine* pEngine, const DrawSet& draw, const bool is_first_game);
 
 	Field GetMapArray() const;
 
@@ -27,8 +27,10 @@ public:
 
 	void BuildSave();
 	
-	int GetCamX();
-	int GetCamY();
+	int GetCamX() const;
+	int GetCamY() const;
+
+	bool IsGameStart() const;
 
 	enum
 	{
@@ -44,13 +46,10 @@ public:
 
 private:
 
-	//通常ゲームモード用
-
-	void FileSetting(json& data, const int map_no);
+	void FileSetting(json& data, const int map_no, const bool is_first_game);
 
 	int m_block_row;
 	int m_block_col;
-
 
 	// マップ配列の最大サイズ（実際の使用サイズはm_block_row/colで管理）
 	static constexpr int MAP_ROW = 99;
@@ -83,8 +82,13 @@ private:
 	int m_start_x;
 	int m_start_y;
 	int m_remain_y;
+	int m_scroll_y;
+
+	Timer m_start_timer;
 
 	bool m_is_put;
+	bool m_is_game_start;
+	bool m_is_scroll_start;
 
 	int ClampInt(int v, int lo, int hi) {
 		if (v < lo) return lo;
