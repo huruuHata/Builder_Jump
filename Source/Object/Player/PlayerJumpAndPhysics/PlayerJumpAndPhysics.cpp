@@ -15,10 +15,10 @@ PlayerJumpAndPhysics::PlayerJumpAndPhysics() : m_is_grounded(true)
 void PlayerJumpAndPhysics::Initialize(const json& data)
 {
 	m_jump_speed = data["JumpSpeed"];
-	
-	m_fall_death_y = data["FallDeathY"];
-
 	m_jump_power = data["JumpPower"];
+	m_fall_death_y = data["FallDeathY"];
+	m_fall_speed = data["FallSpeed"];
+
 	m_save_height = 0;
 }
 
@@ -95,7 +95,7 @@ void PlayerJumpAndPhysics::GroundProcess(const Field& field, BaseObject::DrawSet
 
 void PlayerJumpAndPhysics::Falling(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time)
 {
-	draw.position.y += (int)(m_jump_speed * delta_time);
+	draw.position.y += (int)(m_fall_speed * delta_time);
 
 	int ground_y;
 

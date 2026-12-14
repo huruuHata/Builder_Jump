@@ -52,7 +52,7 @@ private:
 	int m_block_col;
 
 	// マップ配列の最大サイズ（実際の使用サイズはm_block_row/colで管理）
-	static constexpr int MAP_ROW = 99;
+	static constexpr int MAP_ROW = 139;
 	static constexpr int MAP_COL = 20;
 
 	int m_map_array[MAP_ROW][MAP_COL];

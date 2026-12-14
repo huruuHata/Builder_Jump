@@ -20,8 +20,9 @@
   "ChipCol": 4,
 
   "MoveSpeed": 512,
-  "JumpSpeed": 512,
+  "JumpSpeed": 600,
   "JumpPower": 200,
- 
-  "FallDeathY": 888
+
+  "FallDeathY": 888,
+  "FallSpeed": 620
 }

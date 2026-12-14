@@ -40,11 +40,11 @@
 //Ｃ言語でのdefine、構造体などはこちらで宣言します。
 //-----------------------------------------------------------------------------
 
-constexpr int ROW = 99;
+constexpr int ROW = 139;
 constexpr int COL = 20;
 
 constexpr int START_POS_X = 640;
-constexpr int START_POS_Y = 6016;
+constexpr int START_POS_Y = 8576;
 
 struct Field
 {

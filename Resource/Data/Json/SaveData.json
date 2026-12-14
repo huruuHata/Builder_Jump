@@ -1,9 +1,9 @@
 {
     "IsAllClear": true,
-    "IsFirstGame": false,
+    "IsFirstGame": true,
     "IsGameClear": true,
     "StartPos": {
-        "x": 535,
-        "y": 5696
+        "x": 640,
+        "y": 6016
     }
 }
