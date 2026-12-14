@@ -25,7 +25,7 @@ PlayerMovement::Output PlayerMovement::Update(const Field& field, BaseObject::Dr
 	{
 		m_look_dir = LEFT;
 
-		int next_x = (int)(draw.position.x - move_speed * delta_time);
+		int next_x = (int)(draw.position.x - move_speed * delta_time) + PlayerCollide::COLLIDE_MARGIN_X;
 
 		if (!CanMoveX(field, draw, next_x, block_width, block_height))
 		{
@@ -36,7 +36,7 @@ PlayerMovement::Output PlayerMovement::Update(const Field& field, BaseObject::Dr
 	{
 		m_look_dir = RIGHT;
 
-		int next_x = (int)(draw.position.x + move_speed * delta_time);
+		int next_x = (int)(draw.position.x + move_speed * delta_time) - PlayerCollide::COLLIDE_MARGIN_X;
 
 		if (!CanMoveX(field, draw, next_x + block_width - 1, block_width, block_height))
 		{
