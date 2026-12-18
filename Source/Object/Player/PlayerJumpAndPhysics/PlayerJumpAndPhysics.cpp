@@ -22,17 +22,17 @@ void PlayerJumpAndPhysics::Initialize(const json& data)
 	m_save_height = 0;
 }
 
-void PlayerJumpAndPhysics::Update(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time)
+void PlayerJumpAndPhysics::Update(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin)
 {
-	if (m_is_grounded) GroundProcess(field, draw, block_width, block_height);
+	if (m_is_grounded) GroundProcess(stage, field, draw, block_width, block_height, coin);
 
 	if (!m_is_jumping)
 	{
-		if (!m_is_grounded) Falling(field, draw, block_width, block_height, delta_time);
+		if (!m_is_grounded) Falling(stage, field, draw, block_width, block_height, delta_time, coin);
 	}
 	else
 	{
-		Jumping(field, draw, block_width, block_height, delta_time);
+		Jumping(stage, field, draw, block_width, block_height, delta_time, coin);
 	}
 }
 
@@ -63,7 +63,8 @@ void PlayerJumpAndPhysics::JumpCheck(Engine* pEngine, BaseObject::DrawSet& draw)
 	}
 }
 
-void PlayerJumpAndPhysics::Jumping(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time)
+
+void PlayerJumpAndPhysics::Jumping(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin)
 {
 	draw.position.y -= (int)(m_jump_speed * delta_time);
 
@@ -73,16 +74,16 @@ void PlayerJumpAndPhysics::Jumping(const Field& field, BaseObject::DrawSet& draw
 	}
 	else
 	{
-		UpCheck(field, draw, block_width, block_height);
+		UpCheck(stage, field, draw, block_width, block_height, coin);
 	}
 }
 
-void PlayerJumpAndPhysics::GroundProcess(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height)
+void PlayerJumpAndPhysics::GroundProcess(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin)
 {
 	int ground_y = 0;
 
 	//着地
-	if (CheckGround(field, ground_y, draw, block_width, block_height))
+	if (CheckGround(stage, field, ground_y, draw, block_width, block_height, coin))
 	{
 		draw.position.y = ground_y;
 		m_is_grounded = true;
@@ -93,20 +94,20 @@ void PlayerJumpAndPhysics::GroundProcess(const Field& field, BaseObject::DrawSet
 	}
 }
 
-void PlayerJumpAndPhysics::Falling(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time)
+void PlayerJumpAndPhysics::Falling(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin)
 {
 	draw.position.y += (int)(m_fall_speed * delta_time);
 
 	int ground_y;
 
 	//着地
-	if (CheckGround(field, ground_y, draw, block_width, block_height))
+	if (CheckGround(stage, field, ground_y, draw, block_width, block_height, coin))
 	{
 		draw.position.y = ground_y;
 		m_is_grounded = true;
 	}
 
-	int result = m_collide.CheckVertical(field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height - 1, block_width, block_height);
+	int result = m_collide.CheckVertical(stage, field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height - 1, block_width, block_height, coin);
 
 	if (result == Stage::GOAL)
 	{
@@ -114,15 +115,15 @@ void PlayerJumpAndPhysics::Falling(const Field& field, BaseObject::DrawSet& draw
 	}
 }
 
-void PlayerJumpAndPhysics::UpCheck(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height)
+void PlayerJumpAndPhysics::UpCheck(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin)
 {
 	//上との衝突
 
-	int map_y = Stage::ToMapY(draw.position.y, block_height);
+	int map_y = Stage::ToMapY( draw.position.y, block_height);
 
-	int result = m_collide.CheckVertical(field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y, block_width, block_height);
+	int result = m_collide.CheckVertical(stage, field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y, block_width, block_height, coin);
 
-	if (result >= Stage::CANT_PASS)
+	if (result >= Stage::CANT_PASS && result != Stage::COIN)
 	{
 		if (result == Stage::JAGGED_UP)
 		{
@@ -134,11 +135,11 @@ void PlayerJumpAndPhysics::UpCheck(const Field& field, BaseObject::DrawSet& draw
 	}
 }
 
-bool PlayerJumpAndPhysics::CheckGround(const Field& field, int& ground_y, BaseObject::DrawSet& draw, const int block_width, const int block_height)
+bool PlayerJumpAndPhysics::CheckGround(Stage& stage, const Field& field, int& ground_y, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin)
 {
 	int map_y = Stage::ToMapY(draw.position.y + block_height, block_height);
 
-	int result = m_collide.CheckVertical(field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height, block_width, block_height);
+	int result = m_collide.CheckVertical(stage, field, draw.position.x + PlayerCollide::COLLIDE_MARGIN, draw.position.x + draw.draw_width - 1 - PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height, block_width, block_height, coin);
 
 	if (result >= Stage::CANT_PASS)
 	{

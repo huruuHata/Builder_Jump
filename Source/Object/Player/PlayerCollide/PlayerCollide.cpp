@@ -5,7 +5,7 @@
 
 using namespace KeyString;
 
-int PlayerCollide::CheckHorizontal(const Field& field, int pixel_x, int top_y, int bottom_y, int block_width, int block_height) const
+int PlayerCollide::CheckHorizontal(Stage& stage, const Field& field, int pixel_x, int top_y, int bottom_y, int block_width, int block_height, int& coin)
 {
 	int map_x = Stage::ToMapX(pixel_x, block_width);
 	int top_map_y = Stage::ToMapY(top_y, block_height);
@@ -21,12 +21,19 @@ int PlayerCollide::CheckHorizontal(const Field& field, int pixel_x, int top_y, i
 		{
 			result = check;
 		}
+
+		if (check == Stage::COIN)
+		{
+			coin++;
+
+			stage.CoinDelete(map_x, y);
+		}
 	}
 
 	return result;
 }
 
-int PlayerCollide::CheckVertical(const Field& field, int left_x, int right_x, int pixel_y, int block_width, int block_height) const
+int PlayerCollide::CheckVertical(Stage& stage, const Field& field, int left_x, int right_x, int pixel_y, int block_width, int block_height, int& coin)
 {
 	int map_left_x = Stage::ToMapX(left_x, block_width);
 	int map_right_x = Stage::ToMapX(right_x, block_width);
@@ -47,6 +54,17 @@ int PlayerCollide::CheckVertical(const Field& field, int left_x, int right_x, in
 	if (left_result == Stage::GOAL || right_result == Stage::GOAL)
 	{
 		return Stage::GOAL;
+	}
+
+	if (left_result == Stage::COIN)
+	{
+		coin++;
+		stage.CoinDelete(map_left_x, map_y);
+	}
+	else if(right_result == Stage::COIN)
+	{
+		coin++;
+		stage.CoinDelete(map_right_x, map_y);
 	}
 
 	if (left_result != Stage::STAGE) return left_result;

@@ -49,6 +49,20 @@ void SaveGame::FirstSaveFile(const bool is_first_game)
 	}
 }
 
+void SaveGame::CoinSaveFile(const int coin_count)
+{
+	json save = FileCheck::FileOpenCheck(FILE_SAVE);
+
+	save["CoinCount"] = coin_count;
+
+	std::ofstream file(FILE_SAVE);
+
+	if (file.is_open())
+	{
+		file << save.dump(4);  //インデント幅４で整形出力
+	}
+}
+
 SaveGame::SaveData SaveGame::ClearLoadFile()
 {
 	SaveData data = {};
@@ -149,4 +163,37 @@ bool SaveGame::FirstLoadFile()
 
 
 	return is_first_game;
+}
+
+int SaveGame::CoinLoadFile()
+{
+	std::ifstream file(FILE_SAVE);
+
+	int coin = 0;
+
+	if (file.is_open())
+	{
+		try
+		{
+			json save;
+			file >> save;
+
+			if (save.contains("CoinCount"))
+			{
+				coin = save["CoinCount"];
+			}
+
+		}
+		catch (const json::exception& e)
+		{
+			std::cerr << "JSONの読み込みに失敗しました: " << e.what() << std::endl;
+		}
+	}
+	else
+	{
+		std::cerr << "セーブファイルが開けませんでした" << std::endl;
+	}
+
+
+	return coin;
 }

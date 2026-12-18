@@ -41,7 +41,7 @@ void SceneGame::Start()
 	SetBackColor(Color::WHITE);
 	
 	m_stage.Initialize(m_gameData.map_no, m_save.FirstLoadFile());
-	m_player.Initialize(m_save.PosLoadFile());
+	m_player.Initialize(m_save.PosLoadFile(), m_save.CoinLoadFile());
 
 	m_field = m_stage.GetMapArray();
 
@@ -51,6 +51,8 @@ void SceneGame::Start()
 	m_is_once_timer = false;
 
 	m_pEngine->PlayBGM();
+
+	m_pEngine->AddFont(FONT_GOTHIC100);
 }
 
 //=============================================================================
@@ -69,7 +71,7 @@ void SceneGame::Update()
 
 		if (!m_stage.IsGameStart()) return;
 
-		m_player.Update(m_pEngine, m_field, m_stage.GetBlockWidth(), m_stage.GetBlockHeight(), m_delta.GetDeltaTime());
+		m_player.Update(m_pEngine, m_stage, m_field, m_stage.GetBlockWidth(), m_stage.GetBlockHeight(), m_delta.GetDeltaTime());
 
 		if (m_player.IsGoal())
 		{
@@ -106,6 +108,8 @@ void SceneGame::Draw()
 	m_game_ui.Draw(m_pEngine, m_stage.GetCamY());
 	m_player.Draw(m_pEngine, m_stage.GetCamX(), m_stage.GetCamY());
 
+	m_pEngine->DrawPrintf(0, 0, FONT_GOTHIC100, Color::YELLOW,"%d", m_player.GetCoinCount());
+
 	m_pEngine->SpriteEnd();
 }
 
@@ -117,6 +121,7 @@ void SceneGame::Exit()
 	m_setting.SceneResourceRelease(m_pEngine);
 
 	m_save.PosSaveFile(m_player.GetPosition());
+	m_save.CoinSaveFile(m_player.GetCoinCount());
 	m_stage.BuildSave();
 	m_save.FirstSaveFile(false);
 }

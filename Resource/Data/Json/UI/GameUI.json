@@ -16,7 +16,7 @@
 
     "Position": {
       "x": 100,
-      "y": 12798
+      "y": 13118
     },
 
     "Alpha": 255
@@ -38,7 +38,7 @@
 
     "Position": {
       "x": 500,
-      "y": 12934
+      "y": 13254
     },
 
     "Alpha": 255
@@ -82,7 +82,29 @@
 
     "Position": {
       "x": 700,
-      "y": 12763
+      "y": 13083
+    },
+
+    "Alpha": 255
+  },
+
+ "Coin": 
+  {
+    "Filename": "Resource\\Texture\\Game\\UI\\CoinExplain.png",
+
+    "Image": {
+      "Width": 512,
+      "Height": 128
+    },
+
+    "Draw": {
+      "Width": 512,
+      "Height": 128
+    },
+
+    "Position": {
+      "x": 500,
+      "y": 12530
     },
 
     "Alpha": 255

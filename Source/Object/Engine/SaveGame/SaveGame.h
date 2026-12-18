@@ -33,9 +33,11 @@ public:
 	static void ClearSaveFile(const SaveData& data);
 	static void PosSaveFile(const Vector2Int player_pos);
 	static void FirstSaveFile(const bool is_first_game);
+	static void CoinSaveFile(const int coin_count);
 	static SaveData ClearLoadFile();
 	static Vector2Int PosLoadFile();
 	static bool FirstLoadFile();
+	static int CoinLoadFile();
 
 private:
 

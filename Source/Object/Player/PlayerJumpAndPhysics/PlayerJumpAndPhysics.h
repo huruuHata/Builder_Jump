@@ -17,7 +17,7 @@ public:
 
 	void Initialize(const json& data);
 
-	void Update(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time);
+	void Update(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin);
 
 	bool IsGrounded() const;
 	bool IsGoal() const;
@@ -25,18 +25,19 @@ public:
 
 	void JumpCheck(Engine* pEngine, BaseObject::DrawSet& draw);
 
+
 private:
 
-	void Jumping(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time);
-	void GroundProcess(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height);
-	void Falling(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time);
-	void UpCheck(const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height);
+	void Jumping(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin);
+	void GroundProcess(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin);
+	void Falling(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, const float delta_time, int& coin);
+	void UpCheck(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin);
 
-	bool CheckGround(const Field& field, int& ground_y, BaseObject::DrawSet& draw, const int block_width, const int block_height);
+	bool CheckGround(Stage& stage, const Field& field, int& ground_y, BaseObject::DrawSet& draw, const int block_width, const int block_height, int& coin);
 
 	bool m_is_grounded;
 	bool m_is_jumping;
-
+	
 	bool m_is_goal;
 	bool m_is_gameover;
 

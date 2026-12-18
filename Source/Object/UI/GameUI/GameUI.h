@@ -17,4 +17,5 @@ private:
 	UIData m_build_explain;
 	UIData m_clear_explain;
 	UIData m_game_clear_explain;
+	UIData m_coin_explain;
 };

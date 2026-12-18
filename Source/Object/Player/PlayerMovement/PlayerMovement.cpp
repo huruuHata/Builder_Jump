@@ -10,7 +10,7 @@ PlayerMovement::PlayerMovement() : m_look_dir(DOWN)
 {
 }
 
-PlayerMovement::Output PlayerMovement::Update(const Field& field, BaseObject::DrawSet& draw, const int move_speed, const int block_width, const int block_height, unsigned int key_flag, const float delta_time)
+PlayerMovement::Output PlayerMovement::Update(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int move_speed, const int block_width, const int block_height, unsigned int key_flag, const float delta_time, int& coin)
 {
 	Output out{};
 	out.move_x = 0;
@@ -27,7 +27,7 @@ PlayerMovement::Output PlayerMovement::Update(const Field& field, BaseObject::Dr
 
 		int next_x = (int)(draw.position.x - move_speed * delta_time) + PlayerCollide::COLLIDE_MARGIN_X;
 
-		if (!CanMoveX(field, draw, next_x, block_width, block_height))
+		if (!CanMoveX(stage, field, draw, next_x, block_width, block_height, coin))
 		{
 			out.move_x = 0;
 		}
@@ -38,7 +38,7 @@ PlayerMovement::Output PlayerMovement::Update(const Field& field, BaseObject::Dr
 
 		int next_x = (int)(draw.position.x + move_speed * delta_time) - PlayerCollide::COLLIDE_MARGIN_X;
 
-		if (!CanMoveX(field, draw, next_x + block_width - 1, block_width, block_height))
+		if (!CanMoveX(stage, field, draw, next_x + block_width - 1, block_width, block_height, coin))
 		{
 			out.move_x = 0;
 		}
@@ -59,11 +59,11 @@ bool PlayerMovement::IsGameover() const
 	return m_is_gameover;
 }
 
-bool PlayerMovement::CanMoveX(const Field& field, BaseObject::DrawSet& draw, const int next_pixel_x, const int block_width, const int block_height)
+bool PlayerMovement::CanMoveX(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int next_pixel_x, const int block_width, const int block_height,  int& coin)
 {
-	int result = m_collide.CheckHorizontal(field, next_pixel_x, draw.position.y + PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height - 1 - PlayerCollide::COLLIDE_MARGIN, block_width, block_height);
+	int result = m_collide.CheckHorizontal(stage, field, next_pixel_x, draw.position.y + PlayerCollide::COLLIDE_MARGIN, draw.position.y + draw.draw_height - 1 - PlayerCollide::COLLIDE_MARGIN, block_width, block_height, coin);
 
-	if (result >= Stage::CANT_PASS)
+	if (result >= Stage::CANT_PASS && result != Stage::COIN)
 	{
 		return false;
 	}

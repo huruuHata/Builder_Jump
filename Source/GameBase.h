@@ -40,11 +40,11 @@
 //Ｃ言語でのdefine、構造体などはこちらで宣言します。
 //-----------------------------------------------------------------------------
 
-constexpr int ROW = 207;
+constexpr int ROW = 212;
 constexpr int COL = 20;
 
 constexpr int START_POS_X = 640;
-constexpr int START_POS_Y = 12864;
+constexpr int START_POS_Y = 13184;
 
 struct Field
 {
@@ -95,6 +95,7 @@ namespace KeyString
 	constexpr char* TEXTURE_BUILD_EXPLAIN = "Resource\\Texture\\Game\\UI\\BuildExplain.png";
 	constexpr char* TEXTURE_CLEAR_EXPLAIN = "Resource\\Texture\\Game\\UI\\ClearExplain.png";
 	constexpr char* TEXTURE_GAME_CLEAR_EXPLAIN = "Resource\\Texture\\Game\\UI\\GameClearExplain.png";
+	constexpr char* TEXTURE_COIN_EXPLAIN = "Resource\\Texture\\Game\\UI\\CoinExplain.png";
 	
 	//クリアシーン
 	constexpr char* TEXTURE_STAGECLEAR = "Resource\\Texture\\Clear\\StageClearScreen.png";

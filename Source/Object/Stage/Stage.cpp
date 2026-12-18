@@ -200,6 +200,11 @@ int Stage::GetCamY() const
 	return m_cam_y;
 }
 
+void Stage::CoinDelete(const int x, const int y)
+{
+	m_map_array[y][x] = 0;
+}
+
 void Stage::FileSetting(json& data, const int map_no, const bool is_first_game)
 {
 	fstream ifs_map;

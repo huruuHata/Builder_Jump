@@ -41,8 +41,11 @@ public:
 		JAGGED_UP = 4,
 		JAGGED_DOWN = 5,
 		START = 6,
-		PLAYER_BLOCK = 7
+		PLAYER_BLOCK = 7,
+		COIN = 8,
 	};
+
+	void CoinDelete(const int x, const int y);
 
 private:
 
@@ -52,7 +55,7 @@ private:
 	int m_block_col;
 
 	// マップ配列の最大サイズ（実際の使用サイズはm_block_row/colで管理）
-	static constexpr int MAP_ROW = 207;
+	static constexpr int MAP_ROW = 212;
 	static constexpr int MAP_COL = 20;
 
 	int m_map_array[MAP_ROW][MAP_COL];

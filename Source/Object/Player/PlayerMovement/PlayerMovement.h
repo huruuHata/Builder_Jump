@@ -21,7 +21,7 @@ public:
 		int look_dir;
 	};
 
-	Output Update(const Field& field, BaseObject::DrawSet& draw, const int move_speed,  const int block_width, const int block_height, const unsigned int key_flag, const float delta_time);
+	Output Update(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int move_speed,  const int block_width, const int block_height, const unsigned int key_flag, const float delta_time, int& coin);
 
 	bool IsGoal() const;
 	bool IsGameover() const;
@@ -36,7 +36,7 @@ private:
 		DOWN,
 	};
 
-	bool CanMoveX(const Field& field, BaseObject::DrawSet& draw, const int next_pixel_x, const int block_width, const int block_height);
+	bool CanMoveX(Stage& stage, const Field& field, BaseObject::DrawSet& draw, const int next_pixel_x, const int block_width, const int block_height, int& coin);
 
 	bool m_is_goal;
 	bool m_is_gameover;

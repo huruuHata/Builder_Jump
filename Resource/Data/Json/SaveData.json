@@ -1,9 +1,10 @@
 {
+    "CoinCount": 17,
     "IsAllClear": true,
     "IsFirstGame": false,
     "IsGameClear": true,
     "StartPos": {
-        "x": 701,
-        "y": 12864
+        "x": 613,
+        "y": 12800
     }
 }
